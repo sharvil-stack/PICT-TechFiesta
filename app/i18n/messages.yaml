@@ -1,0 +1,38 @@
+# Fixed phrases. HINDI AND MARATHI NEED NATIVE-SPEAKER REVIEW.
+plan_yes: {en: "Water {name} at {time} for {duration}.", hi: "{name} को {time} {duration} पानी दें।", mr: "{name} ला {time} {duration} पाणी द्या."}
+plan_no: {en: "{name} does not need water now.", hi: "{name} को अभी पानी की ज़रूरत नहीं है।", mr: "{name} ला आत्ता पाण्याची गरज नाही."}
+cached: {en: "I cannot reach the farm server. This is the plan from {age} minutes ago.", hi: "फ़ार्म सर्वर से संपर्क नहीं हो रहा। यह {age} मिनट पुरानी योजना है।", mr: "फार्म सर्व्हरशी संपर्क होत नाही. ही {age} मिनिटांपूर्वीची योजना आहे."}
+core_down: {en: "I cannot reach the farm server right now. Please try again shortly.", hi: "अभी फ़ार्म सर्वर से संपर्क नहीं हो रहा। थोड़ी देर में फिर कोशिश करें।", mr: "आत्ता फार्म सर्व्हरशी संपर्क होत नाही. थोड्या वेळाने पुन्हा प्रयत्न करा."}
+cannot_see: {en: "I cannot see that right now.", hi: "यह जानकारी अभी मुझे नहीं दिख रही।", mr: "ही माहिती आत्ता मला दिसत नाही."}
+out_of_scope: {en: "I can only help with water and irrigation. Please ask your local agriculture office about that.", hi: "मैं सिर्फ़ पानी और सिंचाई में मदद कर सकता हूँ। इसके लिए कृषि कार्यालय से पूछें।", mr: "मी फक्त पाणी आणि सिंचनाबद्दल मदत करू शकतो. यासाठी कृषी कार्यालयात विचारा."}
+nothing_pending: {en: "There is nothing waiting for a yes or no.", hi: "पुष्टि के लिए कुछ बाकी नहीं है।", mr: "हो किंवा नाही सांगण्यासारखे काही बाकी नाही."}
+ask_duration: {en: "For how many minutes?", hi: "कितने मिनट के लिए?", mr: "किती मिनिटांसाठी?"}
+which_zone: {en: "Which plot do you mean?", hi: "आप किस खेत की बात कर रहे हैं?", mr: "तुम्ही कोणत्या प्लॉटबद्दल विचारत आहात?"}
+status_running: {en: "{name}: the pump is running. {litres} litres measured so far.", hi: "{name}: पंप चल रहा है। अब तक {litres} लीटर पानी मापा गया है।", mr: "{name}: पंप चालू आहे. आत्तापर्यंत {litres} लिटर पाणी मोजले आहे."}
+status_commanded: {en: "{name}: command sent. The valve has not confirmed yet.", hi: "{name}: आदेश भेजा गया है। वाल्व की पुष्टि अभी बाकी है।", mr: "{name}: आदेश पाठवला आहे. व्हॉल्व्हची खात्री अजून बाकी आहे."}
+status_valve: {en: "{name}: the valve has confirmed. No water measured yet.", hi: "{name}: वाल्व की पुष्टि हो गई है। अभी पानी नहीं मापा गया।", mr: "{name}: व्हॉल्व्हची खात्री झाली आहे. अजून पाणी मोजलेले नाही."}
+status_completed: {en: "{name}: the run is completed with {litres} litres measured.", hi: "{name}: सिंचाई पूरी हुई, {litres} लीटर पानी मापा गया।", mr: "{name}: पाणी देणे पूर्ण झाले, {litres} लिटर पाणी मोजले गेले."}
+status_idle: {en: "{name}: the pump is not running.", hi: "{name}: पंप अभी बंद है।", mr: "{name}: पंप सध्या बंद आहे."}
+status_stopped: {en: "{name}: watering was stopped. {litres} litres measured.", hi: "{name}: सिंचाई रोक दी गई। {litres} लीटर पानी मापा गया।", mr: "{name}: पाणी थांबवले आहे. {litres} लिटर पाणी मोजले गेले."}
+status_faulted: {en: "{name}: there is a fault. {reason}", hi: "{name}: कुछ गड़बड़ है। {reason}", mr: "{name}: बिघाड आहे. {reason}"}
+budget: {en: "{used} cubic metres used, {available} available.", hi: "{used} घनमीटर पानी उपयोग हुआ, उपलब्ध {available} है।", mr: "{used} घनमीटर पाणी वापरले, उपलब्ध {available} आहे."}
+whatif: {en: "With {pct}% water, {name} gets water first. {unmet} cubic metres of need stays unmet.", hi: "{pct}% पानी में पहले {name} को पानी मिलेगा। {unmet} घनमीटर ज़रूरत पूरी नहीं होगी।", mr: "{pct}% पाण्यात आधी {name} ला पाणी मिळेल. {unmet} घनमीटर गरज अपूर्ण राहील."}
+whatif_enough: {en: "With {pct}% water, all plots still get what they need.", hi: "{pct}% पानी में भी सभी खेतों की ज़रूरत पूरी होगी।", mr: "{pct}% पाण्यातही सर्व प्लॉटची गरज पूर्ण होईल."}
+no_alerts: {en: "There are no alerts.", hi: "कोई चेतावनी नहीं है।", mr: "कोणतीही सूचना नाही."}
+alert_line: {en: "Alert for {name}: {reason}", hi: "{name} के लिए चेतावनी: {reason}", mr: "{name} साठी सूचना: {reason}"}
+history: {en: "{name}: {litres} litres measured in the last {days} days.", hi: "{name}: पिछले {days} दिनों में {litres} लीटर पानी मापा गया।", mr: "{name}: गेल्या {days} दिवसांत {litres} लिटर पाणी मोजले गेले."}
+sensor_ok: {en: "The sensor on {name} looks OK. This is a rule check, not a guarantee.", hi: "{name} का सेंसर ठीक लग रहा है। यह नियम-जाँच है, गारंटी नहीं।", mr: "{name} चा सेन्सर ठीक वाटतो. ही नियम तपासणी आहे, हमी नाही."}
+sensor_suspect: {en: "The sensor on {name} looks doubtful, so confidence is lower. Please check it.", hi: "{name} के सेंसर पर शक है, इसलिए भरोसा कम है। कृपया जाँचें।", mr: "{name} च्या सेन्सरवर शंका आहे, म्हणून खात्री कमी आहे. कृपया तपासा."}
+sensor_failed: {en: "The sensor on {name} has failed the check. Please inspect it.", hi: "{name} का सेंसर जाँच में फेल हुआ। कृपया देखें।", mr: "{name} चा सेन्सर तपासणीत अपयशी ठरला. कृपया पाहा."}
+ml_estimate: {en: "Estimate only for {name}, 24 hours ahead: {value}. It comes from another farm's data and is not validated here.", hi: "{name} के लिए 24 घंटे आगे का सिर्फ़ अनुमान: {value}। यह दूसरे खेत के डेटा पर आधारित है, यहाँ जाँचा नहीं गया।", mr: "{name} साठी 24 तासांपुढचा फक्त अंदाज: {value}. हा दुसऱ्या शेताच्या माहितीवर आधारित आहे, इथे तपासलेला नाही."}
+rain_noted: {en: "Noted {mm} mm of rain.", hi: "{mm} मिमी बारिश दर्ज कर ली है।", mr: "{mm} मिमी पावसाची नोंद केली आहे."}
+start_propose: {en: "Start {name} for {duration}? Say yes or no.", hi: "क्या {name} में {duration} के लिए पानी चालू करूँ? हाँ या नहीं बोलें।", mr: "{name} ला {duration} पाणी चालू करू का? हो किंवा नाही सांगा."}
+swap_propose: {en: "I can move {name} to {time}, or else {other}. Shall I move it to {time}? Say yes or no.", hi: "{name} की बारी {time} या {other} हो सकती है। क्या {time} रखूँ? हाँ या नहीं बोलें।", mr: "{name} ची पाळी {time} किंवा {other} ठेवता येईल. {time} ठेवू का? हो किंवा नाही सांगा."}
+started: {en: "Command sent for {name}. Water is not confirmed yet.", hi: "{name} के लिए आदेश भेज दिया है। पानी की पुष्टि अभी नहीं हुई।", mr: "{name} साठी आदेश पाठवला आहे. पाण्याची खात्री अजून झालेली नाही."}
+swapped: {en: "Done. {name} is now scheduled at {time}.", hi: "हो गया। {name} की बारी अब {time} है।", mr: "झाले. {name} ची पाळी आता {time} आहे."}
+rejected: {en: "It was not done. {reason}", hi: "यह नहीं हो सका। {reason}", mr: "ते झाले नाही. {reason}"}
+cancelled: {en: "Cancelled. Nothing was changed.", hi: "रद्द किया। कुछ नहीं बदला।", mr: "रद्द केले. काहीही बदलले नाही."}
+expired: {en: "That request has expired. Please ask again.", hi: "उस अनुरोध का समय खत्म हो गया। फिर से पूछें।", mr: "त्या विनंतीची वेळ संपली. पुन्हा विचारा."}
+stopped: {en: "Stop command sent for {names}.", hi: "{names} के लिए रोकने का आदेश भेज दिया है।", mr: "{names} साठी थांबवण्याचा आदेश पाठवला आहे."}
+stop_failed: {en: "STOP did not reach the pump. Switch the pump off by hand now.", hi: "रोकने का आदेश पंप तक नहीं पहुँचा। अभी पंप हाथ से बंद करें।", mr: "थांबवण्याचा आदेश पंपापर्यंत पोहोचला नाही. पंप आत्ताच हाताने बंद करा."}
+ask_text: {en: "I could not hear that. Please type your question.", hi: "आवाज़ समझ नहीं आई। कृपया लिखकर पूछें।", mr: "आवाज समजला नाही. कृपया लिहून विचारा."}

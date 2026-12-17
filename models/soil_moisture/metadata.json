@@ -1,0 +1,240 @@
+{
+  "name": "soil_moisture",
+  "version": "unversioned-70a87d4b",
+  "sha256": "70a87d4bbfbbe099a02665bdcec2fe686cc31b0d873600b0473a121633693a8a",
+  "framework": "scikit-learn 1.9.1 (joblib 1.6.0, numpy 2.5.4, pandas 3.0.6)",
+  "artifact": "model.joblib",
+  "feature_names": [
+    "soil_moisture",
+    "ec",
+    "ph",
+    "weather_temp",
+    "weather_humidity",
+    "weather_rain",
+    "weather_pressure",
+    "weather_wind_speed",
+    "weather_radiation",
+    "soil_temperature_0-7cm",
+    "soil_temperature_7-18cm",
+    "quarter",
+    "day_period",
+    "water_vol_past_4h",
+    "current_class",
+    "sector",
+    "sm_lag_1h",
+    "sm_lag_3h",
+    "sm_lag_6h",
+    "sm_lag_24h",
+    "sm_diff_1h",
+    "sm_diff_6h",
+    "sm_diff_24h",
+    "sm_mean_6h",
+    "sm_mean_24h",
+    "sm_min_24h",
+    "sm_max_24h",
+    "sm_trend_6h",
+    "hours_since_irrigation",
+    "water_vol_past_24h",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos",
+    "temp_mean_24h",
+    "radiation_mean_24h",
+    "rain_mean_24h"
+  ],
+  "adapter": "soil_moisture",
+  "task": "regression",
+  "target": {
+    "name": "soil_moisture",
+    "unit": "sensor scale 0-100 of the Arnesano probes (not calibrated VWC)",
+    "horizonHours": 24,
+    "note": "model output is the CHANGE; add to current value"
+  },
+  "input_units": {
+    "soil_moisture": "sensor % (0-100)",
+    "weather_temp": "degC",
+    "weather_humidity": "%",
+    "weather_rain": "mm",
+    "weather_pressure": "hPa",
+    "weather_wind_speed": "km/h",
+    "weather_radiation": "W/m2",
+    "water_vol_past_24h": "L"
+  },
+  "ranges": {
+    "soil_moisture": [
+      5.0,
+      100.0
+    ],
+    "ec": [
+      0.0,
+      951.0
+    ],
+    "ph": [
+      3.0,
+      8.3
+    ],
+    "weather_temp": [
+      1.203,
+      39.0
+    ],
+    "weather_humidity": [
+      12.0,
+      100.0
+    ],
+    "weather_rain": [
+      0.0,
+      19.532
+    ],
+    "weather_pressure": [
+      996.109,
+      1029.474
+    ],
+    "weather_wind_speed": [
+      0.082,
+      41.818
+    ],
+    "weather_radiation": [
+      0.0,
+      813.325
+    ],
+    "soil_temperature_0-7cm": [
+      3.329,
+      44.182
+    ],
+    "soil_temperature_7-18cm": [
+      7.274,
+      33.3
+    ],
+    "quarter": [
+      1.0,
+      3.0
+    ],
+    "day_period": [
+      0.0,
+      3.0
+    ],
+    "water_vol_past_4h": [
+      0.0,
+      264.0
+    ],
+    "current_class": [
+      0.0,
+      4.0
+    ],
+    "sector": [
+      1.0,
+      5.0
+    ],
+    "sm_lag_1h": [
+      7.0,
+      100.0
+    ],
+    "sm_lag_3h": [
+      7.0,
+      100.0
+    ],
+    "sm_lag_6h": [
+      6.0,
+      100.0
+    ],
+    "sm_lag_24h": [
+      5.0,
+      100.0
+    ],
+    "sm_diff_1h": [
+      -32.0,
+      50.0
+    ],
+    "sm_diff_6h": [
+      -37.0,
+      55.0
+    ],
+    "sm_diff_24h": [
+      -38.0,
+      70.0
+    ],
+    "sm_mean_6h": [
+      7.0,
+      100.0
+    ],
+    "sm_mean_24h": [
+      7.443,
+      99.0
+    ],
+    "sm_min_24h": [
+      5.0,
+      95.0
+    ],
+    "sm_max_24h": [
+      8.0,
+      100.0
+    ],
+    "sm_trend_6h": [
+      -5.556,
+      13.595
+    ],
+    "hours_since_irrigation": [
+      0.0,
+      240.0
+    ],
+    "water_vol_past_24h": [
+      0.0,
+      709.5
+    ],
+    "hour_sin": [
+      -1.0,
+      1.0
+    ],
+    "hour_cos": [
+      -1.0,
+      1.0
+    ],
+    "doy_sin": [
+      -0.991,
+      1.0
+    ],
+    "doy_cos": [
+      -1.0,
+      0.715
+    ],
+    "temp_mean_24h": [
+      6.215,
+      33.818
+    ],
+    "radiation_mean_24h": [
+      1.991,
+      278.088
+    ],
+    "rain_mean_24h": [
+      0.0,
+      1.167
+    ]
+  },
+  "training_months": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "trained_on": "public dataset: Arnesano farm, Italy (Adamo et al., CC BY 4.0), processed copy from GitHub MahmoudAtef245/Smart_irregation; Feb-Sep season",
+  "metrics": {
+    "holdout": {
+      "rmse": 3.491,
+      "mae": 1.853,
+      "r2": 0.985
+    },
+    "baseline_no_change": {
+      "rmse": 4.113,
+      "mae": 2.102,
+      "r2": 0.979
+    },
+    "split": "every 5th week held out, same season"
+  },
+  "disclaimer": "Trained on public data. Not validated on field sensors. Advisory only.",
+  "created": "TODO_USER"
+}
