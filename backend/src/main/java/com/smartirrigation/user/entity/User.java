@@ -38,6 +38,7 @@ public class User {
     }
 
     public Long getId() { return id; }
+    public String getPasswordHash() { return passwordHash; }
     public String getFullName() { return fullName; }
     public String getEmail() { return email; }
     public Role getRole() { return role; }
