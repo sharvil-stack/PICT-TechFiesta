@@ -38,16 +38,16 @@ public class Zone {
     protected Zone() {
     }
 
-    public Zone(Long farmId, ZoneRequest request) {
+    public Zone(Long farmId, ZoneRequest request, String crop, String soilType) {
         this.farmId = farmId;
-        update(request);
+        update(request, crop, soilType);
     }
 
-    public void update(ZoneRequest request) {
+    public void update(ZoneRequest request, String crop, String soilType) {
         this.name = request.name();
         this.areaM2 = request.areaM2();
-        this.crop = request.crop();
-        this.soilType = request.soilType();
+        this.crop = crop;
+        this.soilType = soilType;
         this.growthStage = request.growthStage();
         this.rootDepthM = request.rootDepthM();
         this.irrigationEfficiency = request.irrigationEfficiency();
