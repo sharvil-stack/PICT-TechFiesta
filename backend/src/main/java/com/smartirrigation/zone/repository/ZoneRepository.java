@@ -9,4 +9,6 @@ import java.util.Optional;
 public interface ZoneRepository extends JpaRepository<Zone, Long> {
     List<Zone> findByFarmId(Long farmId);
     Optional<Zone> findByIdAndFarmId(Long id, Long farmId);
+    boolean existsByCropIgnoreCase(String crop);
+    boolean existsBySoilTypeIgnoreCase(String soilType);
 }

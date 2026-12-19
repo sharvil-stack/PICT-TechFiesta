@@ -1,5 +1,6 @@
 package com.smartirrigation.crop.entity;
 
+import com.smartirrigation.crop.dto.CropRequest;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
@@ -21,6 +22,21 @@ public class Crop {
     private BigDecimal allowableDepletion;
 
     protected Crop() {
+    }
+
+    public Crop(CropRequest request) {
+        this.name = request.name();
+        update(request);
+    }
+
+    public void update(CropRequest request) {
+        this.cropType = request.cropType();
+        this.kcInitial = request.kcInitial();
+        this.kcDevelopment = request.kcDevelopment();
+        this.kcMid = request.kcMid();
+        this.kcLate = request.kcLate();
+        this.maxRootDepthM = request.maxRootDepthM();
+        this.allowableDepletion = request.allowableDepletion();
     }
 
     public Long getId() { return id; }

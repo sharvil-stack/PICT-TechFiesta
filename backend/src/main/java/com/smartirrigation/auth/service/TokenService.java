@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.UUID;
 
 @Service
 public class TokenService {
@@ -20,6 +21,7 @@ public class TokenService {
     public String createToken(User user) {
         Instant now = Instant.now();
         JwtClaimsSet claims = JwtClaimsSet.builder()
+                .id(UUID.randomUUID().toString()) // lets logout cancel this exact token
                 .subject(user.getId().toString())
                 .claim("role", user.getRole().name())
                 .issuedAt(now)

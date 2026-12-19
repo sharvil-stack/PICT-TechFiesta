@@ -5,6 +5,7 @@ import com.smartirrigation.user.entity.User;
 import com.smartirrigation.user.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -14,11 +15,14 @@ public class AuthService {
     private final UserRepository users;
     private final PasswordEncoder encoder;
     private final TokenService tokens;
+    private final TokenBlocklist blocklist;
 
-    public AuthService(UserRepository users, PasswordEncoder encoder, TokenService tokens) {
+    public AuthService(UserRepository users, PasswordEncoder encoder, TokenService tokens,
+                       TokenBlocklist blocklist) {
         this.users = users;
         this.encoder = encoder;
         this.tokens = tokens;
+        this.blocklist = blocklist;
     }
 
     public UserResponse register(RegisterRequest request) {
@@ -40,9 +44,28 @@ public class AuthService {
         return new LoginResponse(tokens.createToken(user));
     }
 
+    public void logout(Jwt jwt) {
+        blocklist.revoke(jwt.getId(), jwt.getExpiresAt());
+    }
+
     public UserResponse profile(Long userId) {
+        return toResponse(find(userId));
+    }
+
+    public UserResponse updateProfile(Long userId, UpdateProfileRequest request) {
+        User user = find(userId);
+        user.updateProfile(request.fullName(), request.language());
+        return toResponse(users.save(user));
+    }
+
+    public UserResponse updateLanguage(Long userId, UpdateLanguageRequest request) {
+        User user = find(userId);
+        user.changeLanguage(request.language());
+        return toResponse(users.save(user));
+    }
+
+    private User find(Long userId) {
         return users.findById(userId)
-                .map(this::toResponse)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
     }
 

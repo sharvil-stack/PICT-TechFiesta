@@ -37,6 +37,18 @@ public class User {
         this.createdAt = Instant.now();
     }
 
+    /** Changes the name, and the language only when one is given. */
+    public void updateProfile(String fullName, String language) {
+        this.fullName = fullName;
+        if (language != null) {
+            this.preferredLanguage = language;
+        }
+    }
+
+    public void changeLanguage(String language) {
+        this.preferredLanguage = language;
+    }
+
     public Long getId() { return id; }
     public String getPasswordHash() { return passwordHash; }
     public String getFullName() { return fullName; }

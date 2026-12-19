@@ -41,6 +41,7 @@ public class Farm {
     }
 
     public Long getId() { return id; }
+    public Long getOwnerId() { return ownerId; }
     public String getName() { return name; }
     public String getLocation() { return location; }
     public BigDecimal getTotalAreaM2() { return totalAreaM2; }

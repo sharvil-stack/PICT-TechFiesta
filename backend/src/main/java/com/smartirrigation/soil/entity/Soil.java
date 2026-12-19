@@ -1,5 +1,6 @@
 package com.smartirrigation.soil.entity;
 
+import com.smartirrigation.soil.dto.SoilRequest;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
@@ -18,6 +19,18 @@ public class Soil {
     private BigDecimal waterHoldingCapacityMmPerM;
 
     protected Soil() {
+    }
+
+    public Soil(SoilRequest request) {
+        this.soilType = request.soilType();
+        update(request);
+    }
+
+    public void update(SoilRequest request) {
+        this.fieldCapacity = request.fieldCapacity();
+        this.permanentWiltingPoint = request.permanentWiltingPoint();
+        this.saturation = request.saturation();
+        this.waterHoldingCapacityMmPerM = request.waterHoldingCapacityMmPerM();
     }
 
     public Long getId() { return id; }
