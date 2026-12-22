@@ -1,0 +1,14 @@
+# Assumptions
+- **Python 3.12+.** Your models were trained with numpy 2.5.4 / pandas 3.0.6 / scikit-learn 1.9.1, which need 3.12+. `requirements.txt` pins exactly those.
+- **The core contract is v0, defined here** (`contracts/openapi.yaml`). One endpoint was added: `POST /api/irrigation/turns/swap-confirm` (the brief only lists swap-request). `POST /api/sensors/readings` is used by the simulator.
+- **`sensor_anomaly` is a pump model.** Your file was trained on the SKAB pump testbed (vibration, current, pressure, flow). It cannot judge a soil-moisture sensor. Soil sensors are checked by rules only; the model scores pump telemetry only (`pumpTelemetry` in the request).
+- **`soil_moisture` / `water_demand` features** are rebuilt from readings and irrigation history by reverse-engineering your notebook (~90-98% match to your stored engineered columns, see `app/ml/features.py`). `sector` is an *analog sector* chosen per zone in `models/*/feature_map.yaml` (cane=4, onion=2, tomato=5). It is a choice, not a measurement; effect on predictions was small in my test.
+- **Optional features** the training pipeline imputes (`ph`, `ec`, lags) may be missing; the response lists them under `inputsUsed.imputed`. Required features are never defaulted (`MODEL_NOT_READY` names them).
+- **Out-of-season:** both regressors saw only Feb-Sep data from an Italian farm. Today's estimates carry a warning. `water_demand` predicts what that farm *applied*, not crop need.
+- **STOP** stops every zone of the farm, retries once, never needs confirmation and never waits for another chat turn.
+- **A "yes" after an unrelated turn** re-reads the pending proposal instead of executing it.
+- **Offline mode (`LLM_PROVIDER=mock`)** uses a keyword router + templates, not a language model. With a real LLM the router is only the fallback.
+- **Reply grounding** matches numbers *with units* against tool results (e.g. `...M3`, `...Minutes`, `...Pct` keys). Core field names ending in those suffixes keep this working.
+- **MOCK_CORE** only relaxes the service-token check; the client always uses `CORE_BASE_URL`.
+- Budget changes by chat are not implemented (no tool in the brief); what-if is read-only.
+- Weekly report in chat uses the template (no extra LLM call); the REST endpoint uses the LLM when one is configured, validated, with template fallback.

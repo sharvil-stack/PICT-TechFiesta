@@ -1,0 +1,13 @@
+# Thresholds for sensor rules and the pump model. Tune on your own hardware.
+soil_sensor:
+  range: {min: 0, max: 100}
+  expected_interval_minutes: 10
+  stale_intervals: 2.5
+  dropout_intervals: 2.5
+  flatline: {hours: 12, max_change: 0.2}
+  # Irrigation itself causes fast rises, so keep the jump threshold generous.
+  spike: {minutes: 15, max_jump: 30}
+  severity: {out_of_range: FAILED, stale: SUSPECT, flatline: SUSPECT, spike: SUSPECT, dropout: SUSPECT}
+pump_anomaly:
+  suspect_probability: 0.5
+  failed_probability: 0.9

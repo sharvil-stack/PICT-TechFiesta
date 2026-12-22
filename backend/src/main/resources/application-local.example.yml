@@ -1,0 +1,10 @@
+# Copy to application-local.yml for a local MySQL 8 installation.
+# Keep application-local.yml out of Git. Production uses environment variables.
+spring:
+  datasource:
+    username: root
+    password: "12345678"
+
+app:
+  jwt:
+    secret: "2bdcfc3e9522da72ce02f927213121f6a475796d0d00cf768e3315d5bb482f71"

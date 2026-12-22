@@ -1,0 +1,48 @@
+{
+  "name": "sensor_anomaly",
+  "version": "unversioned-649b27a7",
+  "sha256": "649b27a7db23804242cc317d45fe164ef6b66e351909edcc14447fbe0572cecd",
+  "framework": "scikit-learn 1.9.1 (joblib 1.6.0, numpy 2.5.4, pandas 3.0.6)",
+  "artifact": "model.joblib",
+  "feature_names": [
+    "Accelerometer1RMS",
+    "Accelerometer2RMS",
+    "Current",
+    "Pressure",
+    "Temperature",
+    "Thermocouple",
+    "Voltage",
+    "Volume Flow RateRMS",
+    "Accelerometer1RMS_std",
+    "Accelerometer2RMS_std",
+    "Current_std",
+    "Pressure_std",
+    "Temperature_std",
+    "Thermocouple_std",
+    "Voltage_std",
+    "Volume Flow RateRMS_std"
+  ],
+  "adapter": "pump_anomaly",
+  "task": "binary classification (PUMP anomaly, not soil-sensor anomaly)",
+  "target": {
+    "name": "pump_anomaly_probability",
+    "unit": "probability 0-1",
+    "horizonHours": 0
+  },
+  "input_units": {
+    "note": "8 pump channels at about 1 sample/s, as z-scores against at least 400 healthy rows, rolled over 60 rows"
+  },
+  "ranges": {},
+  "trained_on": "public dataset: SKAB pump testbed (github.com/waico/SKAB); licence TODO_USER",
+  "metrics": {
+    "cross_validation": {
+      "precision": 0.856,
+      "recall": 0.844,
+      "f1": 0.85,
+      "roc_auc": 0.899,
+      "source": "your notebook, 5-fold grouped CV; not re-run here"
+    }
+  },
+  "disclaimer": "Trained on a laboratory water-pump testbed. Not validated on farm pumps or any field sensor. Advisory only.",
+  "created": "TODO_USER"
+}

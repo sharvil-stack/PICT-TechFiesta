@@ -1,0 +1,34 @@
+{
+  "farmId": 1,
+  "scenario": "WATER_BUDGET",
+  "budgetPercent": 50.0,
+  "horizonDays": 3,
+  "baseline": {
+    "waterUsedM3": 93.3,
+    "unmetM3": 0.0,
+    "stressProxy": 0.0
+  },
+  "result": {
+    "waterUsedM3": 60.0,
+    "unmetM3": 33.3,
+    "stressProxy": 0.37,
+    "zones": [
+      {
+        "zoneId": 2,
+        "name": "Onion plot",
+        "requiredM3": 40.0,
+        "allocatedM3": 40.0
+      },
+      {
+        "zoneId": 1,
+        "name": "Cane plot A",
+        "requiredM3": 53.3,
+        "allocatedM3": 20.0
+      }
+    ]
+  },
+  "reasonCodes": [
+    "PRIORITISED_BY_CROP_STAGE"
+  ],
+  "dataProvenance": "synthetic"
+}

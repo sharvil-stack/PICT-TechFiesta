@@ -1,0 +1,27 @@
+{
+  "farmId": 1,
+  "weekStart": "2026-12-10",
+  "waterUsedM3": 214.5,
+  "rainMm": 14.0,
+  "irrigationEvents": 9,
+  "alerts": 0,
+  "sensorIncidents": 0,
+  "zones": [
+    {
+      "zoneId": 1,
+      "name": "Cane plot A",
+      "stressDays": 0
+    },
+    {
+      "zoneId": 2,
+      "name": "Onion plot",
+      "stressDays": 1
+    },
+    {
+      "zoneId": 3,
+      "name": "Tomato plot",
+      "stressDays": 0
+    }
+  ],
+  "dataProvenance": "synthetic"
+}
