@@ -1,0 +1,5 @@
+Local settings are stored in ignored local files:
+- backend/src/main/resources/application-local.yml
+- ai-service/.env
+
+Do not commit these files. For deployment, use DEPLOYMENT_ENVIRONMENT.md and hosting-platform environment variables.

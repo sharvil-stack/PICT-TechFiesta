@@ -1,0 +1,6 @@
+{
+  "farmId": 1,
+  "availableM3": 120.0,
+  "usedM3": 36.5,
+  "dataProvenance": "synthetic"
+}

@@ -1,0 +1,8 @@
+CultivAI project layout
+
+frontend/   Deploy as a static site. Edit config.js with backend + AI URLs.
+backend/    Deploy Spring Boot API. Dockerfile included.
+ai-service/ Deploy FastAPI AI API. Dockerfile and bundled ML models included.
+
+LOCAL: setup-local.cmd once, then start-local.cmd each time.
+DEPLOY: see DEPLOYMENT_ENVIRONMENT.md.

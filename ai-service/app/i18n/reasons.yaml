@@ -1,0 +1,30 @@
+# Farmer-facing reason texts. HINDI AND MARATHI NEED NATIVE-SPEAKER REVIEW.
+GENERIC: {en: "The irrigation plan has a condition I cannot describe in detail.", hi: "सिंचाई योजना में एक कारण है जिसे मैं विस्तार से नहीं बता सकता।", mr: "पाणी योजनेत एक कारण आहे जे मी सविस्तर सांगू शकत नाही."}
+MAD_REACHED_BEFORE_NEXT_WINDOW: {en: "The soil will run low on water before the next power window, so irrigate tonight.", hi: "अगली बिजली-अवधि से पहले मिट्टी में पानी कम पड़ जाएगा, इसलिए आज रात सिंचाई करें।", mr: "पुढच्या वीज-वेळेआधी जमिनीतील पाणी कमी पडेल, म्हणून आज रात्री पाणी द्या."}
+DEPLETION_BELOW_TRIGGER: {en: "The soil still has enough water.", hi: "मिट्टी में अभी काफ़ी पानी है।", mr: "जमिनीत अजून पुरेसे पाणी आहे."}
+RAIN_POSTPONE: {en: "Rain is expected, so watering is postponed for now.", hi: "बारिश की उम्मीद है, इसलिए सिंचाई अभी टाली गई है।", mr: "पावसाची शक्यता आहे, म्हणून पाणी देणे सध्या पुढे ढकलले आहे."}
+FORECAST_RAIN_TOO_UNCERTAIN: {en: "Rain is forecast ({rain_mm} mm, {prob_pct}% chance), but that is too small and uncertain to skip watering.", hi: "बारिश का अनुमान है ({rain_mm} मिमी, {prob_pct}% संभावना), पर यह इतना कम और अनिश्चित है कि सिंचाई छोड़ी नहीं जा सकती।", mr: "पावसाचा अंदाज आहे ({rain_mm} मिमी, {prob_pct}% शक्यता), पण तो कमी आणि अनिश्चित असल्याने पाणी देणे वगळता येत नाही."}
+MAX_POSTPONEMENTS_REACHED: {en: "Watering has already been postponed as often as allowed.", hi: "सिंचाई जितनी बार टाली जा सकती थी, टल चुकी है।", mr: "पाणी देणे जितक्या वेळा पुढे ढकलता येते तितके ढकलून झाले आहे."}
+DEFICIT_OVERRIDE: {en: "The crop is too dry to wait for rain.", hi: "फ़सल इतनी सूखी है कि बारिश का इंतज़ार नहीं कर सकते।", mr: "पीक इतके कोरडे आहे की पावसाची वाट पाहता येणार नाही."}
+BUDGET_LIMITED: {en: "Water is limited, so this plot gets less than it needs.", hi: "पानी सीमित है, इसलिए इस खेत को ज़रूरत से कम मिलेगा।", mr: "पाणी मर्यादित आहे, म्हणून या प्लॉटला गरजेपेक्षा कमी पाणी मिळेल."}
+PRIORITISED_BY_CROP_STAGE: {en: "The crop at the most sensitive growth stage gets water first.", hi: "जो फ़सल सबसे नाज़ुक अवस्था में है, उसे पहले पानी मिलेगा।", mr: "सर्वात नाजूक वाढीच्या अवस्थेतील पिकाला आधी पाणी मिळेल."}
+SENSOR_SUSPECT: {en: "One sensor looks doubtful, so confidence is lower.", hi: "एक सेंसर की रीडिंग पर शक है, इसलिए भरोसा कम है।", mr: "एका सेन्सरच्या नोंदीवर शंका आहे, म्हणून खात्री कमी आहे."}
+SENSOR_FAILED_MODEL_ONLY: {en: "The sensor has failed, so this is worked out from weather and crop only.", hi: "सेंसर ख़राब है, इसलिए यह सिर्फ़ मौसम और फ़सल से निकाला गया है।", mr: "सेन्सर बिघडला आहे, म्हणून हे फक्त हवामान आणि पिकावरून काढले आहे."}
+WEATHER_STALE: {en: "The weather information is old.", hi: "मौसम की जानकारी पुरानी है।", mr: "हवामानाची माहिती जुनी आहे."}
+POWER_WINDOW_LIMIT: {en: "The pump only has power for part of the time needed.", hi: "ज़रूरत के पूरे समय तक पंप को बिजली नहीं मिलती।", mr: "लागणाऱ्या पूर्ण वेळेसाठी पंपाला वीज मिळत नाही."}
+ZONE_RECENTLY_IRRIGATED: {en: "This plot was watered recently.", hi: "इस खेत को हाल ही में पानी दिया गया है।", mr: "या प्लॉटला नुकतेच पाणी दिले आहे."}
+OVERWET_STOP: {en: "The soil is too wet, so watering is stopped.", hi: "मिट्टी ज़्यादा गीली है, इसलिए सिंचाई रोकी गई है।", mr: "जमीन जास्त ओली आहे, म्हणून पाणी थांबवले आहे."}
+NO_FLOW_FAULT: {en: "No water flow was measured.", hi: "पानी का बहाव नहीं मापा गया।", mr: "पाण्याचा प्रवाह मोजला गेला नाही."}
+VALVE_NOT_CONFIRMED: {en: "The valve did not confirm that it opened.", hi: "वाल्व खुलने की पुष्टि नहीं हुई।", mr: "व्हॉल्व्ह उघडल्याची खात्री झाली नाही."}
+OUTSIDE_POWER_WINDOW: {en: "There is no pump power at this time.", hi: "इस समय पंप की बिजली नहीं है।", mr: "या वेळी पंपाला वीज नाही."}
+SAFETY_INTERLOCK: {en: "A safety rule blocked it.", hi: "सुरक्षा नियम ने इसे रोका।", mr: "सुरक्षा नियमामुळे ते थांबले."}
+PUMP_BUSY: {en: "Another plot is already running on this pump.", hi: "इस पंप पर दूसरा खेत पहले से चल रहा है।", mr: "या पंपावर दुसरा प्लॉट आधीच चालू आहे."}
+SLOT_UNAVAILABLE: {en: "That time slot is no longer free.", hi: "वह समय अब खाली नहीं है।", mr: "ती वेळ आता मोकळी नाही."}
+
+SOIL_MOISTURE_LOW: {en: "The soil has dried to {moisture}% and today's heat will dry it further, so it needs water now.", hi: "मिट्टी में नमी घटकर {moisture}% रह गई है और आज की गर्मी इसे और सुखाएगी, इसलिए अभी पानी देना ज़रूरी है।", mr: "जमिनीतील ओलावा {moisture}% पर्यंत कमी झाला आहे आणि आजच्या उष्णतेने तो आणखी कमी होईल, म्हणून आता पाणी देणे गरजेचे आहे."}
+MOISTURE_ADEQUATE: {en: "The soil still holds enough water ({moisture}%), so no watering is needed today.", hi: "मिट्टी में अभी पर्याप्त पानी है ({moisture}%), इसलिए आज सिंचाई की ज़रूरत नहीं है।", mr: "जमिनीत अजून पुरेसे पाणी आहे ({moisture}%), म्हणून आज पाणी देण्याची गरज नाही."}
+SENSOR_DATA_UNAVAILABLE: {en: "There is no fresh soil-sensor reading, so I cannot give advice. Check that the sensor is on and reporting.", hi: "सेंसर की कोई ताज़ा रीडिंग नहीं है, इसलिए सलाह नहीं दे सकता। जाँचें कि सेंसर चालू है और डेटा भेज रहा है।", mr: "सेन्सरची ताजी नोंद नाही, म्हणून सल्ला देऊ शकत नाही. सेन्सर चालू आहे आणि माहिती पाठवत आहे का ते तपासा."}
+ZONE_INACTIVE: {en: "This plot is switched off, so no advice is given for it.", hi: "यह खेत बंद है, इसलिए इसके लिए सलाह नहीं दी जा रही।", mr: "हा प्लॉट बंद आहे, म्हणून यासाठी सल्ला दिला जात नाही."}
+INVALID_CONFIGURATION: {en: "This plot's crop or soil details are incomplete. Please edit the plot.", hi: "इस खेत की फ़सल या मिट्टी की जानकारी अधूरी है। कृपया खेत में बदलाव करें।", mr: "या प्लॉटची पीक किंवा जमिनीची माहिती अपूर्ण आहे. कृपया प्लॉट बदला."}
+CALCULATION_UNAVAILABLE: {en: "The advice could not be worked out right now. Please try again in a moment.", hi: "अभी सलाह तैयार नहीं हो पाई। थोड़ी देर में फिर कोशिश करें।", mr: "आत्ता सल्ला तयार होऊ शकला नाही. थोड्या वेळाने पुन्हा प्रयत्न करा."}
+RAIN_COUNTED: {en: "Recent rain of {rain_mm} mm has been counted.", hi: "हाल की {rain_mm} मिमी बारिश गिनी गई है।", mr: "अलीकडील {rain_mm} मिमी पाऊस विचारात घेतला आहे."}
