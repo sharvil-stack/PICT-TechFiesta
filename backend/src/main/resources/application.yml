@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: smart-irrigation-backend
+  config:
+    import: optional:classpath:application-local.yml
+  datasource:
+    url: jdbc:mysql://localhost:3306/smart_irrigation
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  timezone: Asia/Kolkata
+  sensor:
+    stale-minutes: 30
+  weather:
+    provider: simulated        # swap for a real provider bean later
+  control:
+    tick-ms: 5000              # simulation / safety watchdog
+    automation-interval-ms: 300000
+    simulation-speed: 1        # 1 = real time; raise for demos (60 => 1 min of flow per second)
+  scheduler:
+    schedule-check-ms: 60000
+    sensor-health-ms: 300000
+    weekly-report-cron: "0 0 6 * * MON"
