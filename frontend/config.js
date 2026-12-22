@@ -4,6 +4,6 @@
    Do not put database passwords, JWT secrets, or provider API keys in this file.
 */
 window.CULTIVAI_CONFIG = Object.freeze({
-  API_BASE_URL: 'http://localhost:8080',
-  AI_BASE_URL: 'http://localhost:8000'
+  API_BASE_URL: 'https://pict-techfiesta.onrender.com',
+  AI_BASE_URL: 'https://pict-techfiesta-1.onrender.com'
 });
