@@ -38,8 +38,16 @@ def make_llm(s: Settings) -> LLMProvider | None:
                                             s.llm_timeout_s, s.gemini_thinking_level)
     else:
         from app.llm.openai_provider import OpenAIProvider
-        inner = OpenAIProvider(s.openai_api_key.get_secret_value(), s.openai_model, s.openai_base_url,
-                               s.llm_timeout_s)
+        if s.llm_provider == "groq":  # Groq speaks the OpenAI wire format
+            inner = OpenAIProvider(s.groq_api_key.get_secret_value(), s.groq_model, s.groq_base_url, s.llm_timeout_s,
+                                   s.groq_fallback_model)
+            inner.name = "groq"
+        elif s.llm_provider == "xai":  # Grok uses the OpenAI wire format
+            inner = OpenAIProvider(s.xai_api_key.get_secret_value(), s.xai_model, s.xai_base_url, s.llm_timeout_s)
+            inner.name = "xai"
+        else:
+            inner = OpenAIProvider(s.openai_api_key.get_secret_value(), s.openai_model, s.openai_base_url,
+                                   s.llm_timeout_s)
     return Limited(inner, s.llm_daily_call_limit)
 
 

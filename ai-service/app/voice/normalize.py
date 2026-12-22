@@ -48,6 +48,7 @@ def normalize(text: str, lang: str) -> str:
     text = re.sub(r"(सकाळी|दुपारी|संध्याकाळी|रात्री) (\d{1,2})(?::(\d{2}))? वाजता",
                   lambda m: from_match(m[2], m[3], m[1]), text)
     text = re.sub(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", lambda m: say_time(int(m[1]), int(m[2]), lang), text)
+    text = re.sub(r"(वाजता|बजे)\s+\1", r"\1", text)  # "22:00 वाजता" must not be said twice
     text = text.replace("m³", "m3")
     for unit, words in UNITS[lang].items():
         if unit == "%":

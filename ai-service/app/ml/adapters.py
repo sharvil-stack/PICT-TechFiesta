@@ -59,7 +59,7 @@ class SoilMoistureAdapter(ModelAdapter):
         return [{"currentSoilMoisturePct": round(r["soil_moisture"], 2),
                  "predictedChange": round(float(d), 2),
                  "predictedSoilMoisturePct": round(float(np.clip(r["soil_moisture"] + d, 0, 100)), 2),
-                 "horizonHours": 24} for r, d in zip(rows, delta)]
+                 "horizonHours": 24} for r, d in zip(rows, delta, strict=False)]
 
 
 class WaterDemandAdapter(ModelAdapter):
@@ -68,7 +68,7 @@ class WaterDemandAdapter(ModelAdapter):
             delta = self.model.predict(self._frame(rows))
         return [{"past24hL": round(r["water_vol_past_24h"], 1),
                  "predictedNext24hL": round(float(max(0.0, r["water_vol_past_24h"] + d)), 1),
-                 "horizonHours": 24} for r, d in zip(rows, delta)]
+                 "horizonHours": 24} for r, d in zip(rows, delta, strict=False)]
 
 
 class PumpAnomalyAdapter(ModelAdapter):

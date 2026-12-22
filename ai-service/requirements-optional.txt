@@ -1,0 +1,4 @@
+# HEAVY / OPTIONAL. Not needed for tests or the mock demo.
+faster-whisper==1.2.1   # STT_PROVIDER=whisper_local (downloads a model of 100s of MB; weaker Marathi)
+gTTS==2.5.4             # TTS_PROVIDER=gtts (free, needs internet, check Marathi support)
+pyfao56==1.4.3          # only for scripts/make_golden_vectors.py

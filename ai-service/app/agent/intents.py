@@ -47,6 +47,14 @@ def _has(text: str, *words: str) -> bool:
     return any(re.search(rf"\b{w}", text) if w.isascii() else w in text for w in words)
 
 
+GREETINGS = {"hi", "hello", "hey", "hii", "namaste", "namaskar", "नमस्ते", "नमस्कार", "हॅलो", "हेलो", "हाय",
+             "good morning", "good evening", "good afternoon", "सुप्रभात"}
+
+
+def is_greeting(text: str) -> bool:
+    return normalize(text) in GREETINGS
+
+
 def route(message: str) -> list[tuple[str, dict]]:
     """Return the tool calls for a message; an empty list means out of scope."""
     t = normalize(message)
@@ -62,7 +70,9 @@ def route(message: str) -> list[tuple[str, dict]]:
     if _has(t, "what if", "half", "drops", "आधा", "आधे", "अर्ध", "निम्म", "percent", "%", "टक्के"):
         half = _has(t, "half", "आधा", "आधे", "अर्ध", "निम्म")
         return [("run_what_if", {"budgetPercent": 50 if half or n is None else n})]
-    if _has(t, "can't", "cannot", "won't", "swap", "another time", "जमणार नाही", "जमत नाही",
+    if _has(t, "why", "क्यों", "क्यूँ", "कशामुळे", "का बरं") or re.match(r"का(?![\u0900-\u097f])", t):
+        return [("explain_recommendation", z)]
+    if _has(t, "can't", "cannot", "won't be able", "won't manage", "swap", "another time", "जमणार नाही", "जमत नाही",
             "नहीं हो पाएगा", "नहीं कर पाऊंगा", "वेळ बदल", "समय बदल"):
         return [("propose_swap_turn", z)]
     if _has(t, "sensor", "सेन्सर", "सेंसर"):
@@ -74,12 +84,10 @@ def route(message: str) -> list[tuple[str, dict]]:
         return [("get_ml_estimate", {"model": model, **z})]
     # "don't stop" / "when will it stop?" are questions about the pump, never a STOP.
     if _has(t, "stop", "थांब", "बंद") or _has(t, "running", "is the pump", "pump on", "चालू आहे", "चल रहा", "किती पाणी दिल", "कितना पानी दिया",
-             "how much water has", "delivered")):
+             "how much water has", "delivered"):
         return [("get_zone_status", z)]
     if _has(t, "start", "turn on", "चालू कर", "चालू करा", "शुरू कर") and not (question and n is None):
         return [("propose_start_irrigation", {**z, **({"durationMinutes": n} if n else {})})]
-    if _has(t, "why", "क्यों", "क्यूँ", "कशामुळे", "का बरं") or t.startswith("का "):
-        return [("explain_recommendation", z)]
     if _has(t, "alert", "fault", "problem", "अडचण", "समस्या", "बिघाड"):
         return [("get_alerts", {})]
     if _has(t, "history", "last week", "yesterday", "काल ", "पिछले", "गेल्या"):

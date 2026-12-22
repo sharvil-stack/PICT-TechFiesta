@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from datetime import datetime
 from typing import Any
 
@@ -19,6 +20,7 @@ class MLService:
     def __init__(self, registry: Registry, core: CoreClient) -> None:
         self.registry, self.core = registry, core
         self.thresholds = load_thresholds()
+        self.now: Callable[[], datetime] = lambda: datetime.now(IST)  # tests replace this
 
     @staticmethod
     def _envelope(adapter: ModelAdapter, started: float) -> dict[str, Any]:
@@ -39,6 +41,10 @@ class MLService:
                 sector = req.analogSector
                 if req.zoneId is not None:
                     sector = sector or adapter.feature_map["analog_sector"].get(str(req.zoneId))
+                    if sector is None and "analog_sector_by_crop" in adapter.feature_map:
+                        by_crop = adapter.feature_map["analog_sector_by_crop"]
+                        crop = (await self.core.zone_crop(req.zoneId) or "").lower()
+                        sector = by_crop.get(crop, by_crop.get("default")) if crop else None
                     if readings is None:
                         readings = (await self.core.readings(req.zoneId, 26))["readings"]
                         events = (await self.core.history(req.zoneId, 11))["events"]
@@ -66,6 +72,7 @@ class MLService:
         assert isinstance(adapter, PumpAnomalyAdapter)
         score, labels, reasons, inputs = None, ["OK"], [], []
         rules_applied = False
+        rule_hits: list[dict[str, str]] = []
         readings = req.readings
         if readings is None and req.zoneId is not None:
             readings = (await self.core.readings(req.zoneId, 24))["readings"]
@@ -75,9 +82,10 @@ class MLService:
                     readings = [r for r in readings if r.get("sensorId", req.sensorId) == req.sensorId]
                 cfg = self.thresholds["soil_sensor"]
                 points = [(r["ts"], r.get("soilMoisturePct", r.get("value"))) for r in readings]
-                label, hits = check_series(points, datetime.now(IST), cfg)
+                label, hits = check_series(points, self.now(), cfg)
                 labels.append(label)
                 reasons += [f"rule:{h['rule']}: {h['detail']}" for h in hits]
+                rule_hits = hits
                 rules_applied = True
                 inputs.append(f"{len(points)} soil readings")
             row = None
@@ -102,6 +110,7 @@ class MLService:
             raise ServiceError("VALIDATION_ERROR", "Give zoneId, readings, pumpTelemetry or features.", 422)
         note = ("Soil sensors are checked by rules only; the ML model covers pumps, not soil sensors."
                 if row is None else "The ML score describes the pump, not a soil sensor.")
-        return {"score": score, "label": worst(*labels), "reasons": reasons, "mlApplied": row is not None,
+        return {"score": score, "label": worst(*labels), "reasons": reasons, "rules": rule_hits,
+                "mlApplied": row is not None,
                 "rulesApplied": rules_applied, "note": note, "inputsUsed": inputs,
                 **self._envelope(adapter, started)}

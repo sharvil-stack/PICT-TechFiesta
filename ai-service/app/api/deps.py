@@ -7,6 +7,7 @@ from fastapi import Request
 from app.agent.orchestrator import Orchestrator
 from app.config import Settings
 from app.core.client import CoreClient
+from app.insights.service import InsightService
 from app.ml.service import MLService
 from app.reports.weekly import ReportService
 from app.voice.service import VoiceService
@@ -20,6 +21,7 @@ class Services:
     agent: Orchestrator
     reports: ReportService
     voice: VoiceService
+    insights: InsightService
 
 
 def services(request: Request) -> Services:

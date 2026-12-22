@@ -33,11 +33,11 @@ def check_series(points: list[tuple[str, float | None]], now: datetime,
         if any(not lo <= v <= hi for _, v in values):
             hit("out_of_range", f"A value is outside {lo}-{hi}.")
         if len(values) < len(rows) or any(
-                b[0] - a[0] > interval * cfg["dropout_intervals"] for a, b in zip(values, values[1:])):
+                b[0] - a[0] > interval * cfg["dropout_intervals"] for a, b in zip(values, values[1:], strict=False)):
             hit("dropout", "Gaps or empty values in the readings.")
         jump = cfg["spike"]
         if any(b[0] - a[0] <= timedelta(minutes=jump["minutes"]) and abs(b[1] - a[1]) > jump["max_jump"]
-               for a, b in zip(values, values[1:])):
+               for a, b in zip(values, values[1:], strict=False)):
             hit("spike", f"Jump larger than {jump['max_jump']} within {jump['minutes']} minutes.")
         flat = cfg["flatline"]
         span = timedelta(hours=flat["hours"])

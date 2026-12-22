@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import math
 import os
-import uuid
+from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
-from typing import Any, Callable
+from typing import Any
 
 IST = timezone(timedelta(hours=5, minutes=30))
 PROVENANCE = "synthetic"
@@ -182,8 +182,8 @@ class State:
         start = self.next_start(zid)
         out = []
         for hours in (2, 3):
-            alt = {"alternativeId": uuid.uuid4().hex[:8], "zoneId": zid,
-                   "start": (start + timedelta(hours=hours)).isoformat()}
+            slot = start + timedelta(hours=hours)
+            alt = {"alternativeId": f"z{zid}-{int(slot.timestamp())}", "zoneId": zid, "start": slot.isoformat()}
             self.swaps[alt["alternativeId"]] = alt
             out.append(alt)
         return out

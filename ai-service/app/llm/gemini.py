@@ -13,10 +13,13 @@ from app.llm.base import LLMProvider, LLMResponse, LLMUnavailable, Message, Tool
 class GeminiProvider(LLMProvider):
     name = "gemini"
 
-    def __init__(self, api_key: str, model: str, timeout_s: float = 20.0, thinking_level: str = "") -> None:
+    def __init__(self, api_key: str, model: str, timeout_s: float = 20.0, thinking_level: str = "",
+                 transport: Any = None) -> None:
+        """`transport` is for tests only: an httpx2 transport the SDK sends its requests through."""
         self.model, self.timeout_s, self.thinking_level = model, timeout_s, thinking_level
-        self.client = genai.Client(api_key=api_key,
-                                   http_options=types.HttpOptions(timeout=int(timeout_s * 1000)))
+        options = types.HttpOptions(timeout=int(timeout_s * 1000),
+                                    async_client_args={"transport": transport} if transport else None)
+        self.client = genai.Client(api_key=api_key, http_options=options)
 
     @staticmethod
     def _contents(messages: list[Message]) -> list[Any]:

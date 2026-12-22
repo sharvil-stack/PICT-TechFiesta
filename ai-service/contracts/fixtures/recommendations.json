@@ -1,0 +1,116 @@
+{
+  "farmId": 1,
+  "generatedAt": "2026-12-17T16:05:00+05:30",
+  "zones": [
+    {
+      "zoneId": 1,
+      "name": "Cane plot A",
+      "crop": "Sugarcane",
+      "stage": "grand_growth",
+      "areaHa": 0.4,
+      "irrigationRequired": true,
+      "urgency": "TODAY",
+      "priority": "HIGH",
+      "depletionMm": 28.2,
+      "tawMm": 135,
+      "requiredWaterM3": 53.3,
+      "runtimeMinutes": 267,
+      "plannedStart": "2026-12-17T22:00:00+05:30",
+      "reasonCodes": [
+        "MAD_REACHED_BEFORE_NEXT_WINDOW",
+        "FORECAST_RAIN_TOO_UNCERTAIN"
+      ],
+      "explanationFacts": {
+        "forecastRainMm": 6,
+        "rainProbabilityPct": 40,
+        "etcMmPerDay": 5.98
+      },
+      "confidence": "HIGH",
+      "sensorHealth": {
+        "overall": "OK",
+        "sensors": [
+          {
+            "sensorId": "S1",
+            "depthCm": 15,
+            "status": "OK"
+          }
+        ]
+      },
+      "executionState": "RECOMMENDED",
+      "dataProvenance": "synthetic"
+    },
+    {
+      "zoneId": 2,
+      "name": "Onion plot",
+      "crop": "Onion",
+      "stage": "bulb_development",
+      "areaHa": 0.3,
+      "irrigationRequired": true,
+      "urgency": "TODAY",
+      "priority": "HIGH",
+      "depletionMm": 18.0,
+      "tawMm": 60,
+      "requiredWaterM3": 40.0,
+      "runtimeMinutes": 180,
+      "plannedStart": "2026-12-18T02:27:00+05:30",
+      "reasonCodes": [
+        "MAD_REACHED_BEFORE_NEXT_WINDOW",
+        "FORECAST_RAIN_TOO_UNCERTAIN"
+      ],
+      "explanationFacts": {
+        "forecastRainMm": 6,
+        "rainProbabilityPct": 40,
+        "etcMmPerDay": 5.98
+      },
+      "confidence": "HIGH",
+      "sensorHealth": {
+        "overall": "OK",
+        "sensors": [
+          {
+            "sensorId": "S2",
+            "depthCm": 15,
+            "status": "OK"
+          }
+        ]
+      },
+      "executionState": "RECOMMENDED",
+      "dataProvenance": "synthetic"
+    },
+    {
+      "zoneId": 3,
+      "name": "Tomato plot",
+      "crop": "Tomato",
+      "stage": "flowering",
+      "areaHa": 0.2,
+      "irrigationRequired": false,
+      "urgency": "NONE",
+      "priority": "MEDIUM",
+      "depletionMm": 9.0,
+      "tawMm": 80,
+      "requiredWaterM3": 0.0,
+      "runtimeMinutes": 0,
+      "plannedStart": null,
+      "reasonCodes": [
+        "DEPLETION_BELOW_TRIGGER"
+      ],
+      "explanationFacts": {
+        "forecastRainMm": 6,
+        "rainProbabilityPct": 40,
+        "etcMmPerDay": 5.98
+      },
+      "confidence": "HIGH",
+      "sensorHealth": {
+        "overall": "OK",
+        "sensors": [
+          {
+            "sensorId": "S3",
+            "depthCm": 15,
+            "status": "OK"
+          }
+        ]
+      },
+      "executionState": "COMPLETED",
+      "dataProvenance": "synthetic"
+    }
+  ]
+}

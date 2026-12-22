@@ -18,11 +18,12 @@ from starlette.exceptions import HTTPException
 
 from app.agent.orchestrator import Orchestrator
 from app.agent.sessions import MemoryStore, SQLiteStore
-from app.api import actions, chat, demo, explain, health, ml, reports, voice
+from app.api import actions, chat, demo, diagnostics, explain, health, insights, ml, plots, reports, voice
 from app.api.deps import Services
 from app.api.errors import ServiceError
 from app.config import Settings
 from app.core.client import CoreClient, CoreError, incoming_auth
+from app.insights.service import InsightService
 from app.llm.base import LLMProvider
 from app.llm.factory import make_llm
 from app.logging_setup import setup_logging
@@ -45,7 +46,8 @@ def build_services(s: Settings, core_transport: httpx.AsyncBaseTransport | None 
     store = (SQLiteStore(s.session_db, s.session_ttl_min) if s.session_store == "sqlite"
              else MemoryStore(s.session_ttl_min))
     agent = Orchestrator(s, core, ml_service, report_service, store, llm)
-    return Services(s, core, ml_service, agent, report_service, VoiceService(s, make_stt(s), make_tts(s)))
+    return Services(s, core, ml_service, agent, report_service, VoiceService(s, make_stt(s), make_tts(s)),
+                    InsightService(core, ml_service, report_service))
 
 
 def create_app(settings: Settings | None = None, core_transport: httpx.AsyncBaseTransport | None = None,
@@ -107,7 +109,7 @@ def create_app(settings: Settings | None = None, core_transport: httpx.AsyncBase
 
     app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in s.cors_origins.split(",") if o.strip()],
                        allow_methods=["*"], allow_headers=["*"], expose_headers=["X-Request-ID"])
-    for module in (health, chat, actions, voice, ml, explain, reports, demo):
+    for module in (health, chat, actions, voice, ml, explain, reports, demo, insights, plots, diagnostics):
         app.include_router(module.router)
     return app
 

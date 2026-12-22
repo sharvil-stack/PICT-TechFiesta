@@ -1,0 +1,31 @@
+{
+  "zoneId": 1,
+  "name": "Cane plot A",
+  "crop": "Sugarcane",
+  "stage": "grand_growth",
+  "soilLayers": [
+    {
+      "depthCm": "0-30",
+      "usableWaterPct": 74,
+      "sensorStatus": "OK"
+    },
+    {
+      "depthCm": "30-60",
+      "usableWaterPct": 81,
+      "sensorStatus": "OK"
+    }
+  ],
+  "depletionMm": 28.2,
+  "tawMm": 135,
+  "execution": {
+    "state": "RUNNING",
+    "commandedAt": "2026-12-17T16:05:00+05:30",
+    "valveConfirmed": true,
+    "targetVolumeL": 54735,
+    "deliveredVolumeL": 12266,
+    "flowLpm": 205,
+    "fault": null
+  },
+  "lastUpdated": "2026-12-17T16:06:00+05:30",
+  "dataProvenance": "synthetic"
+}

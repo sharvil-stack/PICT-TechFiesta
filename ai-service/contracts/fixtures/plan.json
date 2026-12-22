@@ -1,0 +1,17 @@
+{
+  "farmId": 1,
+  "days": 3,
+  "turns": [
+    {
+      "zoneId": 1,
+      "start": "2026-12-17T22:00:00+05:30",
+      "durationMinutes": 267
+    },
+    {
+      "zoneId": 2,
+      "start": "2026-12-18T02:27:00+05:30",
+      "durationMinutes": 180
+    }
+  ],
+  "dataProvenance": "synthetic"
+}

@@ -1,0 +1,16 @@
+{
+  "zoneId": 1,
+  "name": "Cane plot A",
+  "alternatives": [
+    {
+      "alternativeId": "z1-1797532200",
+      "zoneId": 1,
+      "start": "2026-12-18T00:00:00+05:30"
+    },
+    {
+      "alternativeId": "z1-1797535800",
+      "zoneId": 1,
+      "start": "2026-12-18T01:00:00+05:30"
+    }
+  ]
+}

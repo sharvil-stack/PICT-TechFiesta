@@ -9,9 +9,9 @@ from typing import Any
 
 from app.agent import actions, grounding, guards, intents, prompts, replies
 from app.agent.sessions import Session, Store, session_key
-from app.api.errors import ServiceError
 from app.agent.tool_schemas import READ_TOOLS, declarations
 from app.agent.tools import Context, Toolbox
+from app.api.errors import ServiceError
 from app.config import Settings
 from app.core.client import CoreClient, CoreError, incoming_auth
 from app.i18n import units as u
@@ -82,13 +82,22 @@ class Orchestrator:
                     # Something else was said in between: read the proposal back before acting.
                     reply, session.pending.asked = session.pending.summary, True
                 else:
+                    details = dict(session.pending.args)
                     status, reply = await actions.decide(self.core, session, None, answer, lang)
-                    results = [("confirmation", {"status": status})]
+                    results = [("confirmation", {"status": status, **details})]
             elif answer is not None:
                 reply = u.msg("nothing_pending", lang)
+            elif intents.is_greeting(message):
+                reply = u.msg("greeting", lang)
             else:
                 before = session.pending.actionId if session.pending else None
-                reply, results, degraded = await self._agent(Toolbox(ctx), session, message, zone_id)
+                try:
+                    reply, results, degraded = await self._agent(Toolbox(ctx), session, message, zone_id)
+                except (ServiceError, CoreError):
+                    raise
+                except Exception:  # last line of defence: the farmer gets a sentence, never a 500
+                    log.exception("chat turn crashed")
+                    reply, results, degraded = u.msg("cannot_see", lang), [], True
                 if session.pending and session.pending.actionId == before:
                     session.pending.asked = False
                 self._drop_stale(session)
@@ -142,6 +151,7 @@ class Orchestrator:
                                               self.s.llm_temperature)
             except LLMUnavailable as e:
                 log.warning("LLM unavailable: %s", e)
+                box.c.trace.append({"tool": "llm", "args": {}, "ok": False, "ms": 0, "error": str(e)[:240]})
                 if results:
                     return self._template(results, lang), results, True
                 llm, degraded = offline, True
@@ -166,7 +176,7 @@ class Orchestrator:
             messages.append(Message("assistant", response.text, response.tool_calls, raw=response.raw))
             calls = response.tool_calls[:6]
             reads = [c for c in calls if c.name in READ_TOOLS]
-            done = dict(zip(map(id, reads), await asyncio.gather(*[box.run(c.name, c.args) for c in reads])))
+            done = dict(zip(map(id, reads), await asyncio.gather(*[box.run(c.name, c.args) for c in reads]), strict=False))
             for call in response.tool_calls:
                 if call in calls:
                     result = done[id(call)] if id(call) in done else await box.run(call.name, call.args)

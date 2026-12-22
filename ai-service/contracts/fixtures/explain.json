@@ -1,0 +1,14 @@
+{
+  "zoneId": 1,
+  "name": "Cane plot A",
+  "reasonCodes": [
+    "MAD_REACHED_BEFORE_NEXT_WINDOW",
+    "FORECAST_RAIN_TOO_UNCERTAIN"
+  ],
+  "explanationFacts": {
+    "forecastRainMm": 6,
+    "rainProbabilityPct": 40,
+    "etcMmPerDay": 5.98
+  },
+  "dataProvenance": "synthetic"
+}

@@ -1,0 +1,13 @@
+{
+  "farmId": 1,
+  "name": "Demo farm",
+  "language": "mr",
+  "waterSource": "borewell",
+  "powerWindows": [
+    {
+      "start": "22:00",
+      "end": "06:00"
+    }
+  ],
+  "dataProvenance": "synthetic"
+}

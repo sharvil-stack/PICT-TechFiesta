@@ -1,14 +1,26 @@
 """Deterministic replies built only from tool results."""
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 from app.i18n import units as u
+
+log = logging.getLogger(__name__)
 
 Result = dict[str, Any]
 
 
 def render(tool: str, r: Result, lang: str) -> str:
+    """Never raises: a malformed tool result becomes 'I cannot see that', not a 500."""
+    try:
+        return _render(tool, r, lang)
+    except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+        log.exception("could not render tool=%s", tool)
+        return u.msg("cannot_see", lang)
+
+
+def _render(tool: str, r: Result, lang: str) -> str:
     if r.get("error"):
         if r["error"] == "CORE_UNAVAILABLE":
             return u.msg("core_down", lang)
@@ -28,16 +40,47 @@ def rejected(r: Result, lang: str) -> str:
     return u.msg("rejected", lang, reason=why)
 
 
+def _plan_line(z: Result, lang: str) -> str:
+    name = z.get("name") or f"#{z.get('zoneId')}"
+    status = z.get("adviceStatus")
+    if status == "SENSOR_UNAVAILABLE":
+        return u.msg("plan_no_sensor", lang, name=name)
+    if status == "ZONE_INACTIVE":
+        return u.msg("plan_inactive", lang, name=name)
+    if status == "INVALID_CONFIGURATION":
+        return u.msg("plan_invalid", lang, name=name)
+    if not z.get("irrigationRequired"):
+        return u.msg("plan_no", lang, name=name)
+    minutes = z.get("runtimeMinutes")
+    litres = (z.get("requiredWaterM3") or 0) * 1000
+    if z.get("plannedStart") and minutes:
+        return u.msg("plan_yes", lang, name=name, time=u.clock(z["plannedStart"], lang),
+                     duration=u.duration(minutes, lang))
+    if minutes and litres:
+        return u.msg("plan_yes_now", lang, name=name, litres=u.litres(litres), duration=u.duration(minutes, lang))
+    if litres:
+        return u.msg("plan_yes_vol", lang, name=name, litres=u.litres(litres))
+    return u.msg("plan_no", lang, name=name)
+
+
 def _plan(r: Result, lang: str) -> str:
-    zones = r["zones"]
-    needed = [z for z in zones if z["irrigationRequired"]]
-    lines = [u.msg("plan_yes", lang, name=z["name"], time=u.clock(z["plannedStart"], lang),
-                   duration=u.duration(z["runtimeMinutes"], lang)) if z["irrigationRequired"]
-             else u.msg("plan_no", lang, name=z["name"])
-             for z in (zones if len(zones) == 1 else needed or zones[:1])]
+    zones = r.get("zones") or []
+    if not zones:
+        return u.msg("no_plots", lang)
+    blocked = [z for z in zones if z.get("adviceStatus") in ("SENSOR_UNAVAILABLE", "ZONE_INACTIVE", "INVALID_CONFIGURATION")]
+    needed = [z for z in zones if z.get("irrigationRequired")]
+    if len(zones) == 1:
+        shown = zones
+    elif needed:
+        shown = needed
+    elif blocked:
+        shown = blocked[:2]
+    else:
+        shown = []
+    lines = [_plan_line(z, lang) for z in shown[:4]] or [u.msg("plan_none_all", lang)]
     if r.get("source") == "cache":
         lines.insert(0, u.msg("cached", lang, age=r["cacheAgeMinutes"]))
-    if any(z.get("sensorHealth") not in (None, "OK") for z in zones):
+    if any(z.get("sensorHealth") not in (None, "OK", "UNKNOWN") for z in zones):
         lines.append(u.reason("SENSOR_SUSPECT", lang))
     return " ".join(lines)
 
@@ -69,8 +112,12 @@ def _whatif(r: Result, lang: str) -> str:
 def _alerts(r: Result, lang: str) -> str:
     if not r["alerts"]:
         return u.msg("no_alerts", lang)
-    return " ".join(u.msg("alert_line", lang, name=a["name"], reason=u.reason(a["type"], lang))
-                    for a in r["alerts"][:2])
+    def why(a: Result) -> str:
+        known = u.load("reasons")
+        code = a.get("type")
+        return u.reason(code, lang) if code in known else str(a.get("message") or a.get("title") or "")
+
+    return " ".join(u.msg("alert_line", lang, name=a.get("name") or "", reason=why(a)) for a in r["alerts"][:2])
 
 
 def _ml(r: Result, lang: str) -> str:

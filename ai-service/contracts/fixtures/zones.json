@@ -1,0 +1,26 @@
+{
+  "farmId": 1,
+  "zones": [
+    {
+      "zoneId": 1,
+      "name": "Cane plot A",
+      "crop": "Sugarcane",
+      "stage": "grand_growth",
+      "areaHa": 0.4
+    },
+    {
+      "zoneId": 2,
+      "name": "Onion plot",
+      "crop": "Onion",
+      "stage": "bulb_development",
+      "areaHa": 0.3
+    },
+    {
+      "zoneId": 3,
+      "name": "Tomato plot",
+      "crop": "Tomato",
+      "stage": "flowering",
+      "areaHa": 0.2
+    }
+  ]
+}

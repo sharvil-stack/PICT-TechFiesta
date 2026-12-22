@@ -68,5 +68,9 @@ def declarations() -> list[dict]:
         schema.pop("title", None)
         for prop in schema.get("properties", {}).values():
             prop.pop("title", None)
+            prop.pop("default", None)
+            options = prop.pop("anyOf", None)  # "string | null" -> "string": optional is already "not required"
+            if options:
+                prop.update(next((o for o in options if o.get("type") != "null"), {}))
         out.append({"name": name, "description": description, "parameters": schema})
     return out

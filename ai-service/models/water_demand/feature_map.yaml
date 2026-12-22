@@ -2,11 +2,12 @@
 # analog_sector: which Arnesano sector a zone is treated like. This is an explicit CHOICE made
 # for the demo zones, not something that can be measured. Zones not listed get MODEL_NOT_READY.
 analog_sector: {"1": 4, "2": 2, "3": 5}
+analog_sector_by_crop: {sugarcane: 4, onion: 2, tomato: 5, default: 3}
 # Soil-moisture class boundaries observed in the training data, per sector.
 class_thresholds: {1: [20, 40, 60, 80], 2: [20, 40, 60, 80], 3: [30, 60, 80, 90], 4: [50, 80, 90, 95], 5: [35, 70, 90, 95]}
 min_history_hours: 20
 # Features that may be missing (the training pipeline imputes them; responses list them).
-optional: [ec, ph, sm_lag_1h, sm_lag_3h, sm_lag_6h, sm_lag_24h, sm_diff_1h, sm_diff_6h, sm_diff_24h,
+optional: [ec, ph, weather_pressure, weather_wind_speed, weather_radiation, radiation_mean_24h, soil_temperature_7-18cm, sm_lag_1h, sm_lag_3h, sm_lag_6h, sm_lag_24h, sm_diff_1h, sm_diff_6h, sm_diff_24h,
            sm_trend_6h, water_day_lag24, water_day_lag48, water_day_lag72, water_day_lag168, water_mean_days]
 reading_fields:
   soil_moisture: soilMoisturePct

@@ -9,7 +9,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from app.agent import actions
+from app.agent import actions, intents
 from app.agent.sessions import Session
 from app.agent.tool_schemas import TOOLS
 from app.api.errors import ServiceError
@@ -36,6 +36,14 @@ class Context:
     trace: list[Result] = field(default_factory=list)
 
 
+def zone_matches(zone: dict[str, Any], key: str) -> bool:
+    """Match by id, name, crop, or a crop alias in en/hi/mr ('cane', 'कांदा', 'प्याज')."""
+    key = key.strip().lower()
+    crop = intents.crop_in(key)
+    return (key in (str(zone["zoneId"]), zone["name"].lower(), zone["crop"].lower())
+            or (crop is not None and crop == zone["crop"].lower()))
+
+
 class Toolbox:
     def __init__(self, ctx: Context) -> None:
         self.c = ctx
@@ -43,9 +51,8 @@ class Toolbox:
     async def resolve(self, zone: str | None, required: bool = True) -> dict[str, Any] | None:
         zones = await self.c.core.zones(self.c.farm_id)
         if zone:
-            key = str(zone).strip().lower()
             for z in zones:
-                if key in (str(z["zoneId"]), z["crop"].lower(), z["name"].lower()):
+                if zone_matches(z, str(zone)):
                     return z
             raise ToolError("ZONE_REQUIRED", "Unknown zone.")
         for z in zones:
@@ -77,6 +84,9 @@ class Toolbox:
             result = {"error": e.code, "message": e.message}
         except TimeoutError:
             result = {"error": "TOOL_TIMEOUT", "message": "The tool took too long."}
+        except Exception as e:  # a bug in one tool must never turn the whole chat into a 500
+            log.exception("tool %s crashed", name)
+            result = {"error": "TOOL_FAILED", "message": f"{type(e).__name__}: {e}"}
         self.c.trace.append({"tool": name, "args": args, "ok": "error" not in result,
                              "ms": int((loop.time() - started) * 1000)})
         return result
@@ -97,9 +107,10 @@ class Toolbox:
         zones = data["zones"]
         wanted = str(a.zone or self.c.zone_id or "").lower()
         if wanted:
-            zones = [z for z in zones if wanted in (str(z["zoneId"]), str(z.get("crop", "")).lower())] or zones
+            zones = [z for z in zones if zone_matches({**z, "crop": str(z.get("crop", "")),
+                                                       "name": str(z.get("name", ""))}, wanted)] or zones
         keys = ("zoneId", "name", "crop", "irrigationRequired", "priority", "runtimeMinutes",
-                "requiredWaterM3", "plannedStart", "dataProvenance")
+                "requiredWaterM3", "plannedStart", "adviceStatus", "dataProvenance")
         return {"source": source, "cacheAgeMinutes": age, "zones": [
             {**{k: z.get(k) for k in keys}, "sensorHealth": (z.get("sensorHealth") or {}).get("overall")}
             for z in zones]}
@@ -120,7 +131,9 @@ class Toolbox:
             statuses = await asyncio.gather(*[self.c.core.zone_status(z["zoneId"])
                                               for z in await self.c.core.zones(self.c.farm_id)])
             busy = ("RUNNING", "COMMANDED", "VALVE_CONFIRMED", "FAULTED")
-            s = next((s for s in statuses if s["execution"]["state"] in busy), statuses[0])
+            finished = [x for x in statuses if x["execution"]["state"] in ("COMPLETED", "ABORTED", "DELIVERY_MEASURED")
+                        and (x["execution"].get("deliveredVolumeL") or 0) > 0]
+            s = next((x for x in statuses if x["execution"]["state"] in busy), (finished or statuses)[0])
         else:
             s = await self.c.core.zone_status(zone["zoneId"])
         e = s["execution"]
@@ -224,7 +237,7 @@ class Toolbox:
                      if self.c.zone_id else [])
             failed = not zones
         wanted = str(a.zone or "").lower()
-        chosen = [z for z in zones if wanted in ("", str(z["zoneId"]), z["crop"].lower())] or zones
+        chosen = [z for z in zones if not wanted or zone_matches(z, wanted)] or zones
 
         async def stop(z: dict[str, Any]) -> None:
             nonlocal failed

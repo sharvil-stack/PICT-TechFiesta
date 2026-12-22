@@ -34,6 +34,8 @@ def prepare(data: bytes, max_mb: float, max_seconds: int) -> tuple[bytes, float]
     if kind is None:
         raise ServiceError("VALIDATION_ERROR", "Use webm, ogg, wav, mp3 or m4a audio.", 415)
     if kind != "wav":
+        if shutil.which("ffmpeg") is None:  # no ffmpeg: size limit only, providers accept these formats directly
+            return data, 0.0
         data = convert(data, kind, max_seconds)
     try:
         with wave.open(io.BytesIO(data)) as w:

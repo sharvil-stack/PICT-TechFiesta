@@ -32,8 +32,13 @@ def duration(minutes: float, lang: str) -> str:
     return " ".join(parts)
 
 
+def litres(value: float) -> str:
+    """Whole litres: farmers do not need decimals on a pump volume."""
+    return num(int(round(float(value))))
+
+
 def clock(iso: str, lang: str) -> str:
-    t = datetime.fromisoformat(iso)
+    t = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
     h12 = t.hour % 12 or 12
     hm = f"{h12}:{t.minute:02d}" if t.minute else str(h12)
     if lang == "en":
@@ -47,7 +52,12 @@ def clock(iso: str, lang: str) -> str:
 def reason(code: str, lang: str, facts: dict[str, Any] | None = None) -> str:
     table = load("reasons")
     facts = facts or {}
-    values = {"rain_mm": facts.get("forecastRainMm"), "prob_pct": facts.get("rainProbabilityPct")}
+    rain = facts.get("forecastRainMm", facts.get("rainfallMm"))
+    values = {"rain_mm": rain, "prob_pct": facts.get("rainProbabilityPct"),
+              "moisture": facts.get("soilMoisturePct"), "et0": facts.get("et0Mm"),
+              "litres": facts.get("requiredWaterLitres")}
+    values = {k: (num(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else v)
+              for k, v in values.items()}
     template = table.get(code, table["GENERIC"])[lang]
     if code not in table:
         import logging

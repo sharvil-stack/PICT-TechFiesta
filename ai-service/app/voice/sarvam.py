@@ -5,6 +5,7 @@ import base64
 
 import httpx
 
+from app.voice.audio import sniff
 from app.voice.base import LOCALE, STTError, STTProvider, TTSError, TTSProvider
 
 HEADER = "api-subscription-key"
@@ -22,7 +23,7 @@ class SarvamSTT(STTProvider):
                 "language_code": LOCALE.get(language or "", "unknown")}  # VERIFY: 'unknown' = auto
         try:
             r = await self.http.post("/speech-to-text", data=data,
-                                     files={"file": ("audio.wav", wav, "audio/wav")})
+                                     files={"file": (f"audio.{sniff(wav) or 'wav'}", wav, "audio/wav")})
             r.raise_for_status()
             body = r.json()
             code = (body.get("language_code") or "")[:2]

@@ -7,7 +7,7 @@ import re
 _REDACT = [
     (re.compile(r"(?i)bearer\s+[\w.\-]+"), "Bearer [redacted]"),
     (re.compile(r"(?i)((?:api[_-]?key|token|subscription-key)[\"'=:\s]+)[\w.\-]{6,}"), r"\1[redacted]"),
-    (re.compile(r"(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{9}(?!\d)"), "[phone]"),
+    (re.compile(r"(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)"), "[phone]"),
 ]
 
 

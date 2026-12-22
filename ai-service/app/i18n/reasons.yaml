@@ -20,3 +20,11 @@ OUTSIDE_POWER_WINDOW: {en: "There is no pump power at this time.", hi: "इस �
 SAFETY_INTERLOCK: {en: "A safety rule blocked it.", hi: "सुरक्षा नियम ने इसे रोका।", mr: "सुरक्षा नियमामुळे ते थांबले."}
 PUMP_BUSY: {en: "Another plot is already running on this pump.", hi: "इस पंप पर दूसरा खेत पहले से चल रहा है।", mr: "या पंपावर दुसरा प्लॉट आधीच चालू आहे."}
 SLOT_UNAVAILABLE: {en: "That time slot is no longer free.", hi: "वह समय अब खाली नहीं है।", mr: "ती वेळ आता मोकळी नाही."}
+
+SOIL_MOISTURE_LOW: {en: "The soil has dried to {moisture}% and today's heat will dry it further, so it needs water now.", hi: "मिट्टी में नमी घटकर {moisture}% रह गई है और आज की गर्मी इसे और सुखाएगी, इसलिए अभी पानी देना ज़रूरी है।", mr: "जमिनीतील ओलावा {moisture}% पर्यंत कमी झाला आहे आणि आजच्या उष्णतेने तो आणखी कमी होईल, म्हणून आता पाणी देणे गरजेचे आहे."}
+MOISTURE_ADEQUATE: {en: "The soil still holds enough water ({moisture}%), so no watering is needed today.", hi: "मिट्टी में अभी पर्याप्त पानी है ({moisture}%), इसलिए आज सिंचाई की ज़रूरत नहीं है।", mr: "जमिनीत अजून पुरेसे पाणी आहे ({moisture}%), म्हणून आज पाणी देण्याची गरज नाही."}
+SENSOR_DATA_UNAVAILABLE: {en: "There is no fresh soil-sensor reading, so I cannot give advice. Check that the sensor is on and reporting.", hi: "सेंसर की कोई ताज़ा रीडिंग नहीं है, इसलिए सलाह नहीं दे सकता। जाँचें कि सेंसर चालू है और डेटा भेज रहा है।", mr: "सेन्सरची ताजी नोंद नाही, म्हणून सल्ला देऊ शकत नाही. सेन्सर चालू आहे आणि माहिती पाठवत आहे का ते तपासा."}
+ZONE_INACTIVE: {en: "This plot is switched off, so no advice is given for it.", hi: "यह खेत बंद है, इसलिए इसके लिए सलाह नहीं दी जा रही।", mr: "हा प्लॉट बंद आहे, म्हणून यासाठी सल्ला दिला जात नाही."}
+INVALID_CONFIGURATION: {en: "This plot's crop or soil details are incomplete. Please edit the plot.", hi: "इस खेत की फ़सल या मिट्टी की जानकारी अधूरी है। कृपया खेत में बदलाव करें।", mr: "या प्लॉटची पीक किंवा जमिनीची माहिती अपूर्ण आहे. कृपया प्लॉट बदला."}
+CALCULATION_UNAVAILABLE: {en: "The advice could not be worked out right now. Please try again in a moment.", hi: "अभी सलाह तैयार नहीं हो पाई। थोड़ी देर में फिर कोशिश करें।", mr: "आत्ता सल्ला तयार होऊ शकला नाही. थोड्या वेळाने पुन्हा प्रयत्न करा."}
+RAIN_COUNTED: {en: "Recent rain of {rain_mm} mm has been counted.", hi: "हाल की {rain_mm} मिमी बारिश गिनी गई है।", mr: "अलीकडील {rain_mm} मिमी पाऊस विचारात घेतला आहे."}

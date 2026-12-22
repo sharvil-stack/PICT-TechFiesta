@@ -36,3 +36,12 @@ expired: {en: "That request has expired. Please ask again.", hi: "उस अन�
 stopped: {en: "Stop command sent for {names}.", hi: "{names} के लिए रोकने का आदेश भेज दिया है।", mr: "{names} साठी थांबवण्याचा आदेश पाठवला आहे."}
 stop_failed: {en: "STOP did not reach the pump. Switch the pump off by hand now.", hi: "रोकने का आदेश पंप तक नहीं पहुँचा। अभी पंप हाथ से बंद करें।", mr: "थांबवण्याचा आदेश पंपापर्यंत पोहोचला नाही. पंप आत्ताच हाताने बंद करा."}
 ask_text: {en: "I could not hear that. Please type your question.", hi: "आवाज़ समझ नहीं आई। कृपया लिखकर पूछें।", mr: "आवाज समजला नाही. कृपया लिहून विचारा."}
+
+plan_yes_now: {en: "{name} needs water today: about {litres} litres, roughly {duration} of pumping.", hi: "{name} को आज पानी चाहिए: करीब {litres} लीटर, पंप लगभग {duration} चलाएँ।", mr: "{name} ला आज पाणी हवे: सुमारे {litres} लिटर, पंप सुमारे {duration} चालवा."}
+plan_yes_vol: {en: "{name} needs water today: about {litres} litres.", hi: "{name} को आज करीब {litres} लीटर पानी चाहिए।", mr: "{name} ला आज सुमारे {litres} लिटर पाणी हवे."}
+plan_no_sensor: {en: "I cannot advise for {name} yet: its soil sensor has not reported recently.", hi: "{name} के लिए अभी सलाह नहीं दे सकता: उसके सेंसर से हाल में कोई रीडिंग नहीं आई।", mr: "{name} साठी आत्ता सल्ला देऊ शकत नाही: त्याच्या सेन्सरकडून अलीकडे नोंद आलेली नाही."}
+plan_inactive: {en: "{name} is switched off, so I am not planning water for it.", hi: "{name} बंद है, इसलिए उसके लिए पानी की योजना नहीं बना रहा।", mr: "{name} बंद आहे, म्हणून त्यासाठी पाण्याची योजना करत नाही."}
+plan_invalid: {en: "{name} has incomplete crop or soil details. Please edit the plot.", hi: "{name} की फ़सल या मिट्टी की जानकारी अधूरी है। कृपया खेत में बदलाव करें।", mr: "{name} ची पीक किंवा जमिनीची माहिती अपूर्ण आहे. कृपया प्लॉट बदला."}
+plan_none_all: {en: "No plot needs water right now.", hi: "अभी किसी भी खेत को पानी की ज़रूरत नहीं है।", mr: "आत्ता कोणत्याही प्लॉटला पाण्याची गरज नाही."}
+no_plots: {en: "There are no plots on this farm yet. Add a plot first.", hi: "इस फ़ार्म में अभी कोई खेत नहीं है। पहले खेत जोड़ें।", mr: "या फार्ममध्ये अजून प्लॉट नाही. आधी प्लॉट जोडा."}
+greeting: {en: "Hello! I can tell you when to water, how much, and why. Try: Do I need to water today?", hi: "नमस्ते! मैं बता सकता हूँ कि कब, कितना और क्यों पानी देना है। पूछिए: क्या आज पानी देना है?", mr: "नमस्कार! कधी, किती आणि का पाणी द्यायचे ते मी सांगू शकतो. विचारा: आज पाणी द्यायचे का?"}

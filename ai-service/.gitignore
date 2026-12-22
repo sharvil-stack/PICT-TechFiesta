@@ -1,18 +1,8 @@
-
-# Python virtual environments
 .venv/
-venv/
-
-# Python cache
 __pycache__/
-*.py[cod]
-
-# Environment secrets
+*.pyc
 .env
-.env.*
-!.env.example
-
-# Development caches
+.cache/
 .pytest_cache/
-.mypy_cache/
 .ruff_cache/
+*.sqlite

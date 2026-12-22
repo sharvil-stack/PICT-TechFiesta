@@ -29,20 +29,31 @@ class Settings(BaseSettings):
     core_service_token: SecretStr = SecretStr("PLACEHOLDER_CORE_SERVICE_TOKEN")
     core_timeout_s: float = 5.0
 
-    llm_provider: Literal["gemini", "openai", "mock"] = "mock"
+    llm_provider: Literal["groq", "gemini", "openai", "xai", "mock"] = "mock"
+    groq_api_key: SecretStr = SecretStr("PLACEHOLDER_GROQ_API_KEY")
+    groq_model: str = "llama-3.3-70b-versatile"
+    groq_fallback_model: str = "llama-3.1-8b-instant"  # tried when the main model is busy or retired
+    groq_base_url: str = "https://api.groq.com/openai/v1"
+    groq_stt_model: str = "whisper-large-v3-turbo"
     gemini_api_key: SecretStr = SecretStr("PLACEHOLDER_GEMINI_API_KEY")
     gemini_model: str = "PLACEHOLDER_MODEL_ID_CHECK_PROVIDER_DOCS"
     openai_api_key: SecretStr = SecretStr("PLACEHOLDER_OPENAI_API_KEY")
     openai_model: str = "PLACEHOLDER_MODEL_ID_CHECK_PROVIDER_DOCS"
     openai_base_url: str = "https://api.openai.com/v1"
+    xai_api_key: SecretStr = SecretStr("PLACEHOLDER_XAI_API_KEY")
+    xai_model: str = "PLACEHOLDER_MODEL_ID_CHECK_PROVIDER_DOCS"
+    xai_base_url: str = "https://api.x.ai/v1"  # VERIFY: xAI's API is OpenAI-compatible
     gemini_thinking_level: str = ""
     llm_max_output_tokens: int = 300
     llm_temperature: float = 0.2
-    llm_timeout_s: float = 20.0
+    llm_timeout_s: float = 25.0
     llm_daily_call_limit: int = 500
 
-    stt_provider: Literal["sarvam", "whisper_local", "mock"] = "mock"
-    tts_provider: Literal["sarvam", "gtts", "mock"] = "mock"
+    stt_provider: Literal["groq", "sarvam", "whisper_local", "mock"] = "mock"
+    tts_provider: Literal["edge", "sarvam", "gtts", "mock"] = "mock"
+    edge_voice_en: str = "en-IN-NeerjaNeural"
+    edge_voice_hi: str = "hi-IN-SwaraNeural"
+    edge_voice_mr: str = "mr-IN-AarohiNeural"
     sarvam_api_key: SecretStr = SecretStr("PLACEHOLDER_SARVAM_API_KEY")
     sarvam_base_url: str = "https://api.sarvam.ai"
     sarvam_stt_model: str = "saaras:v4"
@@ -67,10 +78,15 @@ class Settings(BaseSettings):
     def check(self) -> None:
         """Fail fast when a real provider is selected but not configured."""
         need: list[tuple[bool, str, str]] = [
+            (self.llm_provider == "groq" or self.stt_provider == "groq", "GROQ_API_KEY",
+             self.groq_api_key.get_secret_value()),
+            (self.llm_provider == "groq", "GROQ_MODEL", self.groq_model),
             (self.llm_provider == "gemini", "GEMINI_API_KEY", self.gemini_api_key.get_secret_value()),
             (self.llm_provider == "gemini", "GEMINI_MODEL", self.gemini_model),
             (self.llm_provider == "openai", "OPENAI_API_KEY", self.openai_api_key.get_secret_value()),
             (self.llm_provider == "openai", "OPENAI_MODEL", self.openai_model),
+            (self.llm_provider == "xai", "XAI_API_KEY", self.xai_api_key.get_secret_value()),
+            (self.llm_provider == "xai", "XAI_MODEL", self.xai_model),
             ("sarvam" in (self.stt_provider, self.tts_provider), "SARVAM_API_KEY",
              self.sarvam_api_key.get_secret_value()),
             (self.core_auth_mode == "service_token" and not self.mock_core, "CORE_SERVICE_TOKEN",
