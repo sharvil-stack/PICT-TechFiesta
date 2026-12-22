@@ -1,0 +1,10 @@
+# Local development configuration for the supplied CultivAI setup.
+# Do not reuse these credentials in production.
+spring:
+  datasource:
+    username: root
+    password: "12345678"
+
+app:
+  jwt:
+    secret: "2bdcfc3e9522da72ce02f927213121f6a475796d0d00cf768e3315d5bb482f71"

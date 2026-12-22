@@ -1,0 +1,9 @@
+# Copy to application-local.yml and replace these placeholders.
+spring:
+  datasource:
+    username: YOUR_DB_USERNAME
+    password: YOUR_DB_PASSWORD
+
+app:
+  jwt:
+    secret: YOUR_RANDOM_SECRET_AT_LEAST_32_CHARACTERS
